@@ -23,9 +23,11 @@ Else
 	var $ChatCompletionsParameters : cs:C1710.AIKit.OpenAIChatCompletionsParameters
 	$ChatCompletionsParameters:=cs:C1710.AIKit.OpenAIChatCompletionsParameters.new()
 	$ChatCompletionsParameters.model:="gpt-4.1"
-	$ChatCompletionsParameters.stream:=False:C215
+	$ChatCompletionsParameters.stream:=False:C215  //must aggregate choices in callbacks if set to True
 	
 	var $chatCompletionsResult : cs:C1710.AIKit.OpenAIChatCompletionsResult
 	$chatCompletionsResult:=$AIClient.chat.completions.create($messages; $ChatCompletionsParameters)
+	$text:=$chatCompletionsResult.choice.message.text
+	ALERT:C41($text)
 	
 End if 
