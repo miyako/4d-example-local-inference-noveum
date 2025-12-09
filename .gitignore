@@ -1,0 +1,4 @@
+api-keys/*
+local-inference/userPreferences.*
+local-inference/Project/DerivedData/*
+local-inference/Data/*
